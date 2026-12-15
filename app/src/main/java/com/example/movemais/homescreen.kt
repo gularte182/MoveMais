@@ -1,44 +1,43 @@
 package com.example.movemais
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsBike
 import androidx.compose.material.icons.automirrored.filled.DirectionsRun
 import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 
-private val PinkSoft = Color(0xFFFFC2DA)
-private val BlueSoft = Color(0xFFB9DDFF)
-private val PinkStrong = Color(0xFFD81B78)   // texto branco sobre ele tem bom contraste
-private val BlueStrong = Color(0xFF1E6FD9)
-private val TextBlack = Color(0xFF111111)
-private val TextGray = Color(0xFF444444)
-private val Surface = Color(0xFFFFFFFF)
-private val Background = Color(0xFFFAF8FF)
-
-private val SoftGradient = Brush.linearGradient(listOf(PinkSoft, BlueSoft))
-private val StrongGradient = Brush.horizontalGradient(listOf(PinkStrong, BlueStrong))
+internal val PinkSoft = Color(0xFFFFC2DA)
+internal val BlueSoft = Color(0xFFB9DDFF)
+internal val PinkStrong = Color(0xFFD81B78)   // texto branco sobre ele tem bom contraste
+internal val BlueStrong = Color(0xFF1E6FD9)
+internal val TextBlack = Color(0xFF111111)
+internal val TextGray = Color(0xFF444444)
+internal val Surface = Color(0xFFFFFFFF)
+internal val Background = Color(0xFFFAF8FF)
+internal val SoftGradient = Brush.linearGradient(listOf(PinkSoft, BlueSoft))
+internal val StrongGradient = Brush.horizontalGradient(listOf(PinkStrong, BlueStrong))
 
 
 enum class SportType(val label: String, val subtitle: String, val icon: ImageVector) {

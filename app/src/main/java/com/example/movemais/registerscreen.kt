@@ -1,16 +1,13 @@
 package com.example.movemais
 
 import android.widget.Toast
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -20,29 +17,31 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.Button
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+// Cores baseadas no design do app (mesmas da tela de login)
+private val Magenta = Color(0xFFD81B7A)
+private val Azul = Color(0xFF3B6FE0)
+private val BordaRosa = Color(0xFFF3C4DA)
+private val TextoEscuro = Color(0xFF1C1B1F)
+private val TextoCinza = Color(0xFF6B6B76)
 
 @Composable
 fun Registerscreen(
@@ -68,44 +67,62 @@ fun Registerscreen(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(
+                        Color(0xFFFBD3E6), // rosa suave (topo)
+                        Color(0xFFE6DDFB), // lilás
+                        Color(0xFFF8F5FF)  // quase branco (base)
+                    )
+                )
+            )
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Surface(
-            modifier = Modifier.size(72.dp),
-            shape = MaterialTheme.shapes.extraLarge,
-            color = MaterialTheme.colorScheme.primary
+
+        // Logo com degradê
+        Box(
+            modifier = Modifier
+                .size(72.dp)
+                .clip(CircleShape)
+                .background(Brush.linearGradient(listOf(Magenta, Azul))),
+            contentAlignment = Alignment.Center
         ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = Icons.Default.PersonAdd,
-                    contentDescription = null,
-                    modifier = Modifier.size(36.dp),
-                    tint = MaterialTheme.colorScheme.onPrimary
-                )
-            }
+            Icon(
+                imageVector = Icons.Default.PersonAdd,
+                contentDescription = null,
+                modifier = Modifier.size(36.dp),
+                tint = Color.White
+            )
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
             text = "Criar conta",
-            style = MaterialTheme.typography.headlineMedium
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            color = TextoEscuro
         )
 
         Spacer(modifier = Modifier.height(4.dp))
 
         Text(
             text = "Preencha os campos abaixo para criar a conta",
-            style = MaterialTheme.typography.bodyMedium
+            fontSize = 16.sp,
+            color = TextoCinza
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         ElevatedCard(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(1.dp, BordaRosa, RoundedCornerShape(28.dp)),
+            shape = RoundedCornerShape(28.dp),
+            colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
             elevation = CardDefaults.elevatedCardElevation(defaultElevation = 8.dp)
         ) {
             Column(
@@ -126,6 +143,8 @@ fun Registerscreen(
                     isError = nameError != null,
                     supportingText = { nameError?.let { Text(it) } },
                     singleLine = true,
+                    shape = RoundedCornerShape(16.dp),
+                    colors = campoColors(),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 8.dp)
@@ -145,6 +164,8 @@ fun Registerscreen(
                     isError = emailError != null,
                     supportingText = { emailError?.let { Text(it) } },
                     singleLine = true,
+                    shape = RoundedCornerShape(16.dp),
+                    colors = campoColors(),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 8.dp)
@@ -174,6 +195,8 @@ fun Registerscreen(
                     visualTransformation = if (passwordVisible) VisualTransformation.None
                     else PasswordVisualTransformation(),
                     singleLine = true,
+                    shape = RoundedCornerShape(16.dp),
+                    colors = campoColors(),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 8.dp)
@@ -203,59 +226,92 @@ fun Registerscreen(
                     visualTransformation = if (confirmPasswordVisible) VisualTransformation.None
                     else PasswordVisualTransformation(),
                     singleLine = true,
+                    shape = RoundedCornerShape(16.dp),
+                    colors = campoColors(),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 16.dp),
-                    shape = MaterialTheme.shapes.medium
+                        .padding(bottom = 16.dp)
                 )
 
-                Button(
-                    onClick = {
-                        val isNameValid = name.isNotBlank()
-                        val isEmailValid = email.isNotBlank()
-                        val isPasswordValid = password.isNotBlank()
-                        val isConfirmValid = confirmPassword.isNotBlank()
-
-                        nameError = if (isNameValid) null else "Nome completo é obrigatório!"
-                        emailError = if (isEmailValid) null else "E-mail é obrigatório!"
-                        passwordError = if (isPasswordValid) null else "Senha é obrigatória!"
-                        confirmPasswordError =
-                            if (isConfirmValid) null else "Confirmação de senha é obrigatória!"
-
-                        if (isNameValid && isEmailValid && isPasswordValid && isConfirmValid) {
-                            if (password != confirmPassword) {
-                                confirmPasswordError = "As senhas não são iguais"
-                            } else {
-                                Toast.makeText(context, "Cadastro realizado!", Toast.LENGTH_SHORT)
-                                    .show()
-                                onRegisterSuccess()
-                            }
-                        }
-                    },
+                // Botão com degradê magenta -> azul
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp),
-                    shape = MaterialTheme.shapes.medium
+                        .height(52.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Brush.horizontalGradient(listOf(Magenta, Azul)))
+                        .clickable {
+                            val isNameValid = name.isNotBlank()
+                            val isEmailValid = email.isNotBlank()
+                            val isPasswordValid = password.isNotBlank()
+                            val isConfirmValid = confirmPassword.isNotBlank()
+
+                            nameError = if (isNameValid) null else "Nome completo é obrigatório!"
+                            emailError = if (isEmailValid) null else "E-mail é obrigatório!"
+                            passwordError = if (isPasswordValid) null else "Senha é obrigatória!"
+                            confirmPasswordError =
+                                if (isConfirmValid) null else "Confirmação de senha é obrigatória!"
+
+                            if (isNameValid && isEmailValid && isPasswordValid && isConfirmValid) {
+                                if (password != confirmPassword) {
+                                    confirmPasswordError = "As senhas não são iguais"
+                                } else {
+                                    Toast
+                                        .makeText(context, "Cadastro realizado!", Toast.LENGTH_SHORT)
+                                        .show()
+                                    onRegisterSuccess()
+                                }
+                            }
+                        },
+                    contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Cadastrar",
-                        style = MaterialTheme.typography.titleMedium
+                        text = "CADASTRAR",
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 16.sp
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Logo abaixo do botão, no mesmo estilo da tela de login
+                TextButton(
+                    onClick = onBackToLogin,
+                    modifier = Modifier.align(Alignment.CenterHorizontally)
+                ) {
+                    Text(
+                        text = buildAnnotatedString {
+                            withStyle(SpanStyle(color = TextoCinza)) {
+                                append("Já tenho uma conta? ")
+                            }
+                            withStyle(
+                                SpanStyle(
+                                    color = Magenta,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            ) {
+                                append("Entre")
+                            }
+                        },
+                        fontSize = 14.sp
                     )
                 }
             }
         }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        TextButton(onClick = onBackToLogin) {
-            Text(
-                text = "Já tenho uma conta? Entre",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
-        }
     }
 }
+
+@Composable
+private fun campoColors() = OutlinedTextFieldDefaults.colors(
+    focusedBorderColor = Magenta,
+    unfocusedBorderColor = BordaRosa,
+    focusedLabelColor = Magenta,
+    unfocusedLabelColor = TextoCinza,
+    focusedLeadingIconColor = Magenta,
+    unfocusedLeadingIconColor = Magenta,
+    cursorColor = Magenta
+)
 
 @Preview(showBackground = true)
 @Composable
