@@ -64,6 +64,10 @@ fun Registerscreen(
 
     val context = LocalContext.current
 
+    val database = remember {
+        DatabaseHelper(context.applicationContext)
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -256,10 +260,27 @@ fun Registerscreen(
                                 if (password != confirmPassword) {
                                     confirmPasswordError = "As senhas não são iguais"
                                 } else {
-                                    Toast
-                                        .makeText(context, "Cadastro realizado!", Toast.LENGTH_SHORT)
-                                        .show()
-                                    onRegisterSuccess()
+                                    val cadastroRealizado = database.cadastrarUsuario(
+                                        nome = name,
+                                        email = email,
+                                        senha = password
+                                    )
+
+                                    if (cadastroRealizado) {
+                                        Toast.makeText(
+                                            context,
+                                            "Cadastro realizado com sucesso!",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+
+                                        onRegisterSuccess()
+                                    } else {
+                                        Toast.makeText(
+                                            context,
+                                            "E-mail já cadastrado ou erro no cadastro.",
+                                            Toast.LENGTH_LONG
+                                        ).show()
+                                    }
                                 }
                             }
                         },
